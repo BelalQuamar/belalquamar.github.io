@@ -75,13 +75,6 @@
     .bus { height: 1px; background: var(--accent); position: relative; }
     .bus::after { content: ""; position: absolute; right: -2px; top: -3px; width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; background: var(--ink); }
     .arch-caption { position: relative; margin: 2.1rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font: .78rem/1.6 ui-monospace, monospace; }
-    .metrics { border-block: 1px solid var(--line); background: #091522; }
-    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .metric { padding: 2rem 1.5rem; border-right: 1px solid var(--line); }
-    .metric:first-child { padding-left: 0; }
-    .metric:last-child { border-right: 0; }
-    .metric strong { display: block; color: var(--accent-2); font-size: clamp(1.55rem, 3vw, 2.5rem); letter-spacing: -.05em; }
-    .metric span { color: var(--muted); font-size: .86rem; }
     section { padding: 110px 0; }
     .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
     .expertise-card { min-height: 300px; padding: 1.6rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
@@ -147,10 +140,6 @@
       .hero-grid, .terminal-wrap, .experience-layout { grid-template-columns: 1fr; }
       .system-card { min-height: auto; }
       .expertise-grid { grid-template-columns: 1fr 1fr; }
-      .metric-grid { grid-template-columns: 1fr 1fr; }
-      .metric:nth-child(2) { border-right: 0; }
-      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-      .metric:nth-child(3) { padding-left: 0; }
       .project { grid-template-columns: 90px 1fr; }
       .project-meta { grid-column: 2; }
     }
@@ -200,7 +189,6 @@
           <div class="hero-actions">
             <a class="button primary" href="#work">Explore selected work</a>
             <a class="button" href="resume/Belal%20Quamar%20CV.pdf" download>Download CV</a>
-            <a class="button" href="key/belal-key.pub" download>Public key</a>
           </div>
           <p class="availability">Based in Toronto, Canada</p>
         </div>
@@ -215,14 +203,6 @@
         </div>
       </div>
     </section>
-    <div class="metrics" role="region" aria-label="Career highlights">
-      <div class="shell metric-grid">
-        <div class="metric"><strong>10 years</strong><span>engineering experience</span></div>
-        <div class="metric"><strong>61%</strong><span>compression acceleration</span></div>
-        <div class="metric"><strong>54%</strong><span>encryption acceleration</span></div>
-        <div class="metric"><strong>3.9/4.0</strong><span>MASc CGPA</span></div>
-      </div>
-    </div>
     <section id="focus">
       <div class="shell">
         <p class="eyebrow">What I work across</p>
@@ -255,7 +235,6 @@
           <div class="experience-note"><p>I have worked across device firmware, FPGA research, full-stack development, technical operations, and teaching. That range helps me move from first principles to a solution that works in context.</p><a class="button" href="resume/Belal%20Quamar%20CV.pdf" download>Full experience in CV</a></div>
           <div class="timeline">
             <article class="role"><time datetime="2026">2026—PRESENT</time><div><h3>Full Stack Developer · Markitech</h3><p>Cloud-connected healthcare software, APIs, AI integrations, and embedded meeting-room devices.</p></div></article>
-            <article class="role"><time datetime="2026">2026—PRESENT</time><div><h3>Technical Advisor II · Concentrix</h3><p>Structured troubleshooting across infrastructure, applications, and networks with an operational focus.</p></div></article>
             <article class="role"><time datetime="2022">2022—2025</time><div><h3>Graduate Teaching Assistant · University of Windsor</h3><p>Embedded systems, reconfigurable computing, electrical engineering, physics, and hands-on labs.</p></div></article>
             <article class="role"><time datetime="2024">2024—2025</time><div><h3>Research Assistant · CHARGE Lab</h3><p>PCB design and validation, hardware bring-up, firmware integration, and C++ test utilities.</p></div></article>
             <article class="role"><time datetime="2016">2016—2022</time><div><h3>Software Engineer · D.K Infosolutions</h3><p>Embedded firmware, peripheral drivers, board validation, Linux environments, and production test workflows.</p></div></article>
@@ -319,14 +298,14 @@
     updateHeader();
     window.addEventListener('scroll', updateHeader, { passive: true });
     const commands = {
-      help: `Available commands:\n  about       short professional profile\n  skills      tools and technical areas\n  experience  selected career history\n  projects    selected systems and links\n  education   degrees and credentials\n  contact     email and professional profiles\n  cv          download the latest CV\n  key         download the public key\n  whoami      current session\n  pwd          current location\n  ls           list profile topics\n  date         local browser date\n  clear        clear this terminal`,
-      about: `Embedded Software & FPGA Engineer based in Toronto.\n10 years across firmware, FPGA acceleration, Linux systems,\nhardware validation, connected devices, and production software.`,
+      help: `Available commands:\n  about       short professional profile\n  skills      tools and technical areas\n  experience  selected career history\n  projects    selected systems and links\n  education   degrees and credentials\n  contact     email and professional profiles\n  cv          download the latest CV\n  whoami      current session\n  pwd          current location\n  ls           list profile topics\n  date         local browser date\n  clear        clear this terminal`,
+      about: `Embedded Software & FPGA Engineer based in Toronto.\nExperienced across firmware, FPGA acceleration, Linux systems,\nhardware validation, connected devices, and production software.`,
       skills: `Languages:     C, C++, Python, Tcl, Shell, MATLAB, JavaScript\nEmbedded:      STM32, ESP32, RTOS, DMA, SPI, UART, I2C, CAN\nFPGA / ASIC:   VHDL, Verilog, RTL, PCIe Hard IP, ModelSim, Questa\nSystems:       Linux, PCIe, test automation, REST APIs, CI/CD`,
-      experience: `2026–now  Full Stack Developer · Markitech\n2026–now  Technical Advisor II · Concentrix\n2022–25   Graduate Teaching Assistant · University of Windsor\n2024–25   Research Assistant · CHARGE Lab\n2016–22   Software Engineer · D.K Infosolutions`,
+      experience: `2026–now  Full Stack Developer · Markitech\n2022–25   Graduate Teaching Assistant · University of Windsor\n2024–25   Research Assistant · CHARGE Lab\n2016–22   Software Engineer · D.K Infosolutions`,
       education: `MASc · Electrical & Computer Engineering · University of Windsor\nBTech · Computer Science & Engineering · Integral University\nEngineer in Training · Professional Engineers Ontario pathway`,
       whoami: `guest — visitor to Belal Quamar's portfolio`,
       pwd: `/home/belal/portfolio`,
-      ls: `about/  skills/  experience/  projects/  education/  contact/  cv.pdf  belal-key.pub`,
+      ls: `about/  skills/  experience/  projects/  education/  contact/  cv.pdf`,
       date: () => new Date().toString()
     };
     function addText(text, className = '') { const span = document.createElement('span'); if (className) span.className = className; span.textContent = text; output.appendChild(span); }
@@ -339,7 +318,6 @@
       else if (command === 'projects') { addText('01  FPGA-accelerated web server — PCIe / Cyclone 10GX\n02  FNK_HA — '); addLink('github.com/BelalQuamar/fnk-ha', 'https://github.com/BelalQuamar/fnk-ha'); addText('\n03  Tuya touch controller — '); addLink('github.com/BelalQuamar/fnk-tuya', 'https://github.com/BelalQuamar/fnk-tuya'); addText('\n'); }
       else if (command === 'contact') { addText('Email:    '); addLink('belalquamar@gmail.com', 'mailto:belalquamar@gmail.com'); addText('\nLinkedIn: '); addLink('linkedin.com/in/belalquamar', 'https://www.linkedin.com/in/belalquamar'); addText('\nGitHub:   '); addLink('github.com/BelalQuamar', 'https://github.com/BelalQuamar'); addText('\n'); }
       else if (command === 'cv') { addText('Latest CV: '); addLink('download PDF', 'resume/Belal%20Quamar%20CV.pdf', true); addText('\n'); }
-      else if (command === 'key') { addText('Public key: '); addLink('download belal-key.pub', 'key/belal-key.pub', true); addText('\n'); }
       else if (Object.hasOwn(commands, command)) { const value = typeof commands[command] === 'function' ? commands[command]() : commands[command]; addText(`${value}\n`); }
       else addText(`Command not found: ${command}. Type “help” for available commands.\n`, 'dim');
       addText('\n');
