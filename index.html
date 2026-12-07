@@ -1,339 +1,353 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<!-- Required meta tags -->
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link rel="shortcut icon" href="./images/favicon.ico"/>
-	<link rel="stylesheet" href="css/style.css">
-	<link rel="stylesheet" href="css/slick.css">
-	<title>Belal Quamar</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Belal Quamar is a Toronto-based embedded software and FPGA engineer working across firmware, hardware acceleration, Linux, and cloud-connected systems.">
+  <meta name="theme-color" content="#07111f">
+  <meta property="og:title" content="Belal Quamar — Embedded Systems & FPGA Engineer">
+  <meta property="og:description" content="Firmware, FPGA acceleration, Linux systems, and cloud-connected products.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://belalquamar.com/">
+  <link rel="canonical" href="https://belalquamar.com/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%2307111f'/%3E%3Cpath%20d='M18%2015h18c9%200%2014%204%2014%2011%200%204-2%207-6%209%205%201%208%205%208%2010%200%208-6%2012-16%2012H18V15zm11%209v8h7c3%200%205-1%205-4s-2-4-5-4h-7zm0%2016v8h8c4%200%206-1%206-4s-2-4-6-4h-8z'%20fill='%235eead4'/%3E%3C/svg%3E">
+  <title>Belal Quamar — Embedded Systems & FPGA Engineer</title>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Belal Quamar","url":"https://belalquamar.com/","jobTitle":"Embedded Software & FPGA Engineer","email":"mailto:belalquamar@gmail.com","sameAs":["https://github.com/BelalQuamar","https://www.linkedin.com/in/belalquamar"]}
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #07111f;
+      --panel: #0b1828;
+      --panel-2: #102236;
+      --line: #24384d;
+      --text: #eef4f7;
+      --muted: #9db0bf;
+      --accent: #5eead4;
+      --accent-2: #a7f3d0;
+      --paper: #f3f6f5;
+      --paper-ink: #122130;
+      --max: 1180px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .skip-link { position: fixed; top: 10px; left: 10px; z-index: 100; transform: translateY(-150%); background: var(--accent); color: var(--ink); padding: .65rem 1rem; border-radius: 8px; }
+    .skip-link:focus { transform: none; }
+    .shell { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .eyebrow { margin: 0 0 .8rem; color: #48d8c2; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .section-title { max-width: 760px; margin: 0; font-size: clamp(2.1rem, 4vw, 4rem); line-height: 1.08; letter-spacing: -.045em; }
+    .section-lede { max-width: 700px; margin: 1.2rem 0 0; color: var(--muted); font-size: 1.08rem; }
+    .site-header { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: .25s ease; }
+    .site-header.scrolled { border-color: rgba(157,176,191,.18); background: rgba(7,17,31,.88); backdrop-filter: blur(18px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .brand { text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .94rem; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--text); }
+    .nav-cta { padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 999px; }
+    .hero { min-height: 100svh; padding: 150px 0 90px; display: grid; align-items: center; position: relative; isolation: isolate; }
+    .hero::before { content: ""; position: absolute; z-index: -1; width: 700px; height: 700px; right: -220px; top: -210px; background: radial-gradient(circle, rgba(94,234,212,.14), transparent 66%); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(3rem, 8vw, 7rem); align-items: center; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(3.6rem, 8.6vw, 7.8rem); line-height: .91; letter-spacing: -.07em; }
+    h1 span { display: block; color: var(--accent); }
+    .hero-copy { max-width: 690px; margin: 1.6rem 0 0; color: #bdcad3; font-size: clamp(1.08rem, 1.7vw, 1.32rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.1rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .7rem 1.15rem; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-weight: 750; transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+    .button:hover, .button:focus-visible { transform: translateY(-2px); border-color: #416078; }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: var(--ink); }
+    .availability { display: flex; align-items: center; gap: .65rem; margin-top: 2rem; color: var(--muted); font-size: .9rem; }
+    .availability::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(94,234,212,.1); }
+    .system-card { position: relative; min-height: 510px; padding: 2rem; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(150deg, rgba(16,34,54,.96), rgba(7,17,31,.98)); box-shadow: 0 30px 80px rgba(0,0,0,.28); overflow: hidden; }
+    .system-card::before { content: ""; position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(rgba(94,234,212,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(94,234,212,.18) 1px, transparent 1px); background-size: 34px 34px; mask-image: linear-gradient(to bottom, black, transparent 85%); }
+    .system-top { position: relative; display: flex; align-items: center; justify-content: space-between; color: var(--muted); font: 700 .77rem/1 ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; }
+    .system-top span:last-child { color: var(--accent); }
+    .architecture { position: relative; display: grid; gap: 2.25rem; margin-top: 3.4rem; }
+    .arch-row { display: grid; grid-template-columns: 1fr 52px 1fr; align-items: center; gap: .7rem; }
+    .node { min-height: 92px; display: flex; flex-direction: column; justify-content: center; padding: 1rem; border: 1px solid #2a4258; border-radius: 14px; background: rgba(7,17,31,.85); }
+    .node small { color: var(--muted); font: .71rem/1.2 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; }
+    .node strong { margin-top: .45rem; font-size: 1rem; }
+    .bus { height: 1px; background: var(--accent); position: relative; }
+    .bus::after { content: ""; position: absolute; right: -2px; top: -3px; width: 7px; height: 7px; border: 1px solid var(--accent); border-radius: 50%; background: var(--ink); }
+    .arch-caption { position: relative; margin: 2.1rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font: .78rem/1.6 ui-monospace, monospace; }
+    .metrics { border-block: 1px solid var(--line); background: #091522; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric { padding: 2rem 1.5rem; border-right: 1px solid var(--line); }
+    .metric:first-child { padding-left: 0; }
+    .metric:last-child { border-right: 0; }
+    .metric strong { display: block; color: var(--accent-2); font-size: clamp(1.55rem, 3vw, 2.5rem); letter-spacing: -.05em; }
+    .metric span { color: var(--muted); font-size: .86rem; }
+    section { padding: 110px 0; }
+    .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+    .expertise-card { min-height: 300px; padding: 1.6rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .card-glyph { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid #335067; border-radius: 12px; color: var(--accent); font: 700 .78rem ui-monospace, monospace; }
+    .expertise-card h3 { margin: 2.4rem 0 .7rem; font-size: 1.35rem; letter-spacing: -.025em; }
+    .expertise-card p { margin: 0; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
+    .tags span { padding: .28rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: #b8c8d2; font-size: .74rem; }
+    .projects { background: var(--paper); color: var(--paper-ink); }
+    .projects .eyebrow { color: #087f70; }
+    .projects .section-lede { color: #536574; }
+    .project-list { margin-top: 3.5rem; border-top: 1px solid #c8d1d3; }
+    .project { display: grid; grid-template-columns: .7fr 1.5fr 1fr; gap: 2rem; padding: 2.1rem 0; border-bottom: 1px solid #c8d1d3; align-items: start; }
+    .project-index { color: #677a85; font: 700 .78rem ui-monospace, monospace; letter-spacing: .08em; }
+    .project h3 { margin: 0 0 .7rem; font-size: clamp(1.5rem, 3vw, 2.35rem); letter-spacing: -.045em; line-height: 1.1; }
+    .project p { margin: 0; color: #536574; }
+    .project-meta { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .project-meta span { padding: .35rem .6rem; border: 1px solid #bcc8cb; border-radius: 999px; color: #405461; font-size: .76rem; }
+    .text-link { display: inline-block; margin-top: 1rem; color: #087f70; font-weight: 800; text-underline-offset: 4px; }
+    .experience-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(3rem, 8vw, 8rem); margin-top: 3.5rem; }
+    .experience-note { color: var(--muted); }
+    .timeline { border-top: 1px solid var(--line); }
+    .role { display: grid; grid-template-columns: 130px 1fr; gap: 1.5rem; padding: 1.7rem 0; border-bottom: 1px solid var(--line); }
+    .role time { color: var(--accent); font: .75rem/1.5 ui-monospace, monospace; }
+    .role h3 { margin: 0; font-size: 1.14rem; }
+    .role p { margin: .25rem 0 0; color: var(--muted); }
+    .terminal-section { padding-top: 40px; }
+    .terminal-wrap { display: grid; grid-template-columns: .7fr 1.3fr; gap: 3rem; align-items: center; }
+    .terminal-copy p { color: var(--muted); }
+    .command-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+    .command-chips button { border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); padding: .38rem .7rem; cursor: pointer; }
+    .command-chips button:hover, .command-chips button:focus-visible { border-color: var(--accent); color: var(--text); }
+    .terminal { min-height: 460px; border: 1px solid #2b4052; border-radius: 16px; background: #050b12; box-shadow: 0 28px 70px rgba(0,0,0,.32); overflow: hidden; font: .86rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .terminal-bar { height: 46px; display: flex; align-items: center; gap: 7px; padding: 0 1rem; border-bottom: 1px solid #1e3040; background: #0b1520; }
+    .terminal-bar i { width: 11px; height: 11px; border-radius: 50%; background: #395065; }
+    .terminal-bar i:first-child { background: #f0746e; }
+    .terminal-bar i:nth-child(2) { background: #e7bf66; }
+    .terminal-bar i:nth-child(3) { background: #5cc58a; }
+    .terminal-title { margin-left: auto; color: #657b8e; font-size: .72rem; }
+    .terminal-body { height: 414px; padding: 1.2rem; overflow-y: auto; }
+    .terminal-output { white-space: pre-wrap; overflow-wrap: anywhere; color: #b6c5d0; }
+    .terminal-output .accent { color: var(--accent); }
+    .terminal-output .dim { color: #6e8496; }
+    .terminal-output a { color: var(--accent-2); }
+    .terminal-form { display: flex; align-items: center; gap: .55rem; }
+    .prompt { color: var(--accent); }
+    .terminal-input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: #f0f7f8; caret-color: var(--accent); }
+    .education { background: #091522; }
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 3rem; }
+    .credential { padding: 1.6rem; border: 1px solid var(--line); border-radius: var(--radius); }
+    .credential small { color: var(--accent); font: .75rem ui-monospace, monospace; }
+    .credential h3 { margin: .8rem 0 .35rem; font-size: 1.25rem; }
+    .credential p { margin: 0; color: var(--muted); }
+    .contact { text-align: center; }
+    .contact .section-title, .contact .section-lede { margin-inline: auto; }
+    .contact-actions { justify-content: center; }
+    footer { padding: 2rem 0; border-top: 1px solid var(--line); }
+    .footer-grid { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; color: var(--muted); font-size: .86rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .footer-links a { text-underline-offset: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 900px) {
+      .hero-grid, .terminal-wrap, .experience-layout { grid-template-columns: 1fr; }
+      .system-card { min-height: auto; }
+      .expertise-grid { grid-template-columns: 1fr 1fr; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .metric:nth-child(3) { padding-left: 0; }
+      .project { grid-template-columns: 90px 1fr; }
+      .project-meta { grid-column: 2; }
+    }
+    @media (max-width: 680px) {
+      .shell { width: min(calc(100% - 28px), var(--max)); }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav { min-height: 66px; }
+      .hero { padding-top: 120px; }
+      .hero-grid { gap: 3rem; }
+      h1 { font-size: clamp(3.2rem, 18vw, 5.4rem); }
+      section { padding: 82px 0; }
+      .expertise-grid, .education-grid { grid-template-columns: 1fr; }
+      .project { grid-template-columns: 1fr; gap: .7rem; }
+      .project-meta { grid-column: auto; }
+      .role { grid-template-columns: 1fr; gap: .5rem; }
+      .arch-row { grid-template-columns: 1fr; }
+      .bus { width: 1px; height: 28px; margin-left: 1.5rem; }
+      .bus::after { right: -3px; top: auto; bottom: -2px; }
+      .footer-grid { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Belal Quamar, home">BQ<span>.</span></a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#terminal">Terminal</a>
+        <a class="nav-cta" href="resume/Belal%20Quamar%20CV.pdf" download>Download CV</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Embedded systems · FPGA · Software</p>
+          <h1>Belal <span>Quamar.</span></h1>
+          <p class="hero-copy">I build software close to the hardware—and the cloud services around it. My work spans embedded C/C++, FPGA acceleration, Linux systems, connected devices, and production software.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">Explore selected work</a>
+            <a class="button" href="resume/Belal%20Quamar%20CV.pdf" download>Download CV</a>
+            <a class="button" href="key/belal-key.pub" download>Public key</a>
+          </div>
+          <p class="availability">Based in Toronto, Canada</p>
+        </div>
+        <div class="system-card" role="img" aria-label="Diagram showing Belal's work across firmware, FPGA, Linux, and cloud systems">
+          <div class="system-top"><span>system / overview</span><span>online</span></div>
+          <div class="architecture">
+            <div class="arch-row"><div class="node"><small>Edge</small><strong>STM32 · ESP32</strong></div><div class="bus"></div><div class="node"><small>Firmware</small><strong>C · C++ · RTOS</strong></div></div>
+            <div class="arch-row"><div class="node"><small>Compute</small><strong>FPGA · RTL</strong></div><div class="bus"></div><div class="node"><small>Host</small><strong>PCIe · DMA · Linux</strong></div></div>
+            <div class="arch-row"><div class="node"><small>Product</small><strong>APIs · Devices</strong></div><div class="bus"></div><div class="node"><small>Platform</small><strong>Cloud · Automation</strong></div></div>
+          </div>
+          <p class="arch-caption">hardware ↔ firmware ↔ systems ↔ product</p>
+        </div>
+      </div>
+    </section>
+    <div class="metrics" role="region" aria-label="Career highlights">
+      <div class="shell metric-grid">
+        <div class="metric"><strong>10 years</strong><span>engineering experience</span></div>
+        <div class="metric"><strong>61%</strong><span>compression acceleration</span></div>
+        <div class="metric"><strong>54%</strong><span>encryption acceleration</span></div>
+        <div class="metric"><strong>3.9/4.0</strong><span>MASc CGPA</span></div>
+      </div>
+    </div>
+    <section id="focus">
+      <div class="shell">
+        <p class="eyebrow">What I work across</p>
+        <h2 class="section-title">From a signal on the board to a service in production.</h2>
+        <p class="section-lede">My strongest work sits at the boundaries: hardware and software, real-time systems and Linux, embedded devices and the services they connect to.</p>
+        <div class="expertise-grid">
+          <article class="expertise-card"><div class="card-glyph">01</div><h3>Embedded software</h3><p>Low-level firmware, peripheral drivers, RTOS work, board bring-up, and methodical hardware/software debugging.</p><div class="tags"><span>C/C++</span><span>STM32</span><span>ESP32</span><span>FreeRTOS</span><span>CAN</span></div></article>
+          <article class="expertise-card"><div class="card-glyph">10</div><h3>FPGA & high-speed systems</h3><p>RTL design and verification, PCIe Hard IP integration, DMA data paths, simulation, and host-side validation.</p><div class="tags"><span>VHDL</span><span>Verilog</span><span>PCIe</span><span>Quartus</span><span>ModelSim</span></div></article>
+          <article class="expertise-card"><div class="card-glyph">11</div><h3>Linux & connected products</h3><p>Systems utilities, test automation, APIs, cloud services, and reliable integrations connecting devices to users.</p><div class="tags"><span>Linux</span><span>Python</span><span>Node.js</span><span>REST</span><span>CI/CD</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="projects" id="work">
+      <div class="shell">
+        <p class="eyebrow">Selected work</p>
+        <h2 class="section-title">Practical systems, built end to end.</h2>
+        <p class="section-lede">A mix of research and open-source work that reflects how I approach engineering: measurable outcomes, clear interfaces, and careful validation.</p>
+        <div class="project-list">
+          <article class="project"><div class="project-index">PROJECT / 01</div><div><h3>FPGA-accelerated web server</h3><p>Designed a PCIe-connected accelerator on Intel Cyclone 10GX to offload compression and encryption. Built the RTL, DMA communication, host utilities, and automated validation around the system.</p></div><div class="project-meta"><span>Intel Cyclone 10GX</span><span>PCIe</span><span>VHDL</span><span>C++</span><span>DMA</span></div></article>
+          <article class="project"><div class="project-index">PROJECT / 02</div><div><h3>FNK_HA controller</h3><p>Turned an ESP32-S3 touch display into a local Home Assistant controller with paged entity views, favorites, camera snapshots, USB provisioning, and tested release firmware.</p><a class="text-link" href="https://github.com/BelalQuamar/fnk-ha" target="_blank" rel="noreferrer">View repository</a></div><div class="project-meta"><span>ESP32-S3</span><span>Home Assistant</span><span>C++</span><span>PlatformIO</span></div></article>
+          <article class="project"><div class="project-index">PROJECT / 03</div><div><h3>Standalone Tuya controller</h3><p>Built a touch controller for Smart Life devices that runs directly on an ESP32, including signed cloud requests, automatic discovery, verified HTTPS, and local USB setup.</p><a class="text-link" href="https://github.com/BelalQuamar/fnk-tuya" target="_blank" rel="noreferrer">View repository</a></div><div class="project-meta"><span>Embedded C++</span><span>Tuya API</span><span>TLS</span><span>IoT</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section id="experience">
+      <div class="shell">
+        <p class="eyebrow">Experience</p>
+        <h2 class="section-title">A career across embedded, research, support, and product engineering.</h2>
+        <div class="experience-layout">
+          <div class="experience-note"><p>I have worked across device firmware, FPGA research, full-stack development, technical operations, and teaching. That range helps me move from first principles to a solution that works in context.</p><a class="button" href="resume/Belal%20Quamar%20CV.pdf" download>Full experience in CV</a></div>
+          <div class="timeline">
+            <article class="role"><time datetime="2026">2026—PRESENT</time><div><h3>Full Stack Developer · Markitech</h3><p>Cloud-connected healthcare software, APIs, AI integrations, and embedded meeting-room devices.</p></div></article>
+            <article class="role"><time datetime="2026">2026—PRESENT</time><div><h3>Technical Advisor II · Concentrix</h3><p>Structured troubleshooting across infrastructure, applications, and networks with an operational focus.</p></div></article>
+            <article class="role"><time datetime="2022">2022—2025</time><div><h3>Graduate Teaching Assistant · University of Windsor</h3><p>Embedded systems, reconfigurable computing, electrical engineering, physics, and hands-on labs.</p></div></article>
+            <article class="role"><time datetime="2024">2024—2025</time><div><h3>Research Assistant · CHARGE Lab</h3><p>PCB design and validation, hardware bring-up, firmware integration, and C++ test utilities.</p></div></article>
+            <article class="role"><time datetime="2016">2016—2022</time><div><h3>Software Engineer · D.K Infosolutions</h3><p>Embedded firmware, peripheral drivers, board validation, Linux environments, and production test workflows.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="terminal-section" id="terminal">
+      <div class="shell terminal-wrap">
+        <div class="terminal-copy">
+          <p class="eyebrow">Interactive profile</p>
+          <h2 class="section-title">Prefer a terminal?</h2>
+          <p>This browser terminal is a safe, read-only way to explore my background. Type <code>help</code> to see the command menu.</p>
+          <div class="command-chips" role="group" aria-label="Suggested terminal commands"><button type="button" data-command="help">help</button><button type="button" data-command="about">about</button><button type="button" data-command="skills">skills</button><button type="button" data-command="projects">projects</button><button type="button" data-command="contact">contact</button></div>
+        </div>
+        <div class="terminal" role="region" aria-label="Interactive portfolio terminal">
+          <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span class="terminal-title">guest@belalquamar.com</span></div>
+          <div class="terminal-body" id="terminal-body">
+            <div class="terminal-output" id="terminal-output"><span class="accent">Belal Quamar / portfolio shell</span>
+<span class="dim">Read-only session · type “help” to begin.</span>
 
-	<!-- Navigation -->
-	<nav class="site-navigation">
-		<div class="site-navigation-inner site-container">
-			<img src="./images/site-logo.png" alt="site logo">
-			<div class="main-navigation">
-				<ul class="main-navigation__ul">
-					<li><a href="index.html">Homepage</a></li>
-					<li><a href="resume/Belal%20Quamar%20CV.pdf">Resume-pdf</a></li>
-					<li><a href="key/belal-key.pub">My public key</a></li>
-				</ul>
-			</div>
-			<div id="myBtn" class="burger-container" onclick="myFunction(this)">
-				<div class="bar1"></div>
-				<div class="bar2"></div>
-				<div class="bar3"></div>
-			</div>
-			<script>
-				function myFunction(x) {
-					x.classList.toggle("change");
-				}
-			</script>
-
-		</div>
-	</nav>
-	<!-- Navigation end -->
-
-	<!-- Top banner -->
-	<section class="fh5co-top-banner">
-		<div class="top-banner__inner site-container">
-			<div class="top-banner__image">
-				<img src="./images/top-banner-author - Copy.jpg" alt="author image">
-			</div>
-			<div class="top-banner__text">
-				<div class="top-banner__text-up">
-					<span class="brand-span">Hello! I'm</span>
-					<h2 class="top-banner__h2">Belal</h2>
-				</div>
-				<div class="top-banner__text-down">
-					<h2 class="top-banner__h2">Quamar</h2>
-					<span class="brand-span">Mechanic, Programmer, Troubleshooter, Reader</span>
-				</div>
-				<p>I was born not knowing and have had only a little time to change that here and there - Richard P Feynman</p>
-				<a href="#" class="brand-button">Read bio > </a>
-			</div>
-		</div>
-	</section>
-	<!-- Top banner end -->
-
-	<!-- About me -->
-	<section class="fh5co-about-me">
-		<div class="about-me-inner site-container">
-			<article class="portfolio-wrapper">
-				<div class="portfolio__img">
-					<img src="./images/about-me.png" class="about-me__profile" alt="about me profile picture">
-				</div>
-				<div class="portfolio__bottom">
-					<div class="portfolio__name">
-						<span>B</span>
-						<h2 class="universal-h2">elal Quamar</h2>
-					</div>
-					<p>Repairs almost anything</p>
-				</div>
-			</article>
-			<div class="about-me__text">
-				<div class="about-me-slider">
-					<div class="about-me-single-slide">
-						<h2 class="universal-h2 universal-h2-bckg">About me</h2>
-						<p><span>I</span> dont know what to write.</p>
-						<h4>Author-sometimes</h4>
-						<p class="p-white">See me</p>
-					</div>
-					<div class="about-me-single-slide">
-						<h2 class="universal-h2 universal-h2-bckg">Am i worth it ?</h2>
-						<p><span>I</span>dont know, try outs..maybe ???.</p>
-						<h4>Reader-many times</h4>
-						<p class="p-white">See me</p>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="about-me-bckg"></div>
-	</section>
-	<!-- About me end -->
-
-	<!-- Books and CD -->
-	<section class="fh5co-books">
-		<div class="site-container">
-			<h2 class="universal-h2 universal-h2-bckg">Books - currently reading</h2>
-			<div class="books">
-				<div class="single-book">
-					<a href="#" class="single-book__img">
-						<img src="./images/books-1.jpg" alt="single book and cd">
-						<div class="single-book_download">
-							<img src="./images/download.svg" alt="book image">
-						</div>
-					</a>
-					<h4 class="single-book__title">City of Joy</h4>
-					<span class="single-book__price">Reading</span>
-					<!-- star rating -->
-					<div class="rating">
-						<span>&#9734;</span>
-						<span>&#9734;</span>
-						<span>&#9734;</span>
-						<span>&#9734;</span>
-						<span>&#9734;</span>
-					</div>
-					<!-- star rating end -->
-				</div>
-				<div class="single-book">
-					<a href="#" class="single-book__img">
-						<img src="./images/books-2.jpg" alt="single book and cd">
-						<div class="single-book_download">
-							<img src="./images/download.svg" alt="book image">
-						</div>
-					</a>
-					<h4 class="single-book__title">The interpretaion of Dreams</h4>
-					<span class="single-book__price">Almost done</span>
-					<!-- star rating -->
-					<div class="rating">
-						<span>&#9734;</span>
-						<span>&#9734;</span>
-						<span>&#9734;</span>
-						<span>&#9734;</span>
-						<span>&#9734;</span>
-					</div>
-					<!-- star rating end -->
-				</div>
-				<div class="single-book">
-					<a href="#" class="single-book__img">
-						<img src="./images/books-3.jpg" alt="single book and cd">
-						<div class="single-book_download">
-							<img src="./images/download.svg" alt="book image">
-						</div>
-					</a>
-					<h4 class="single-book__title">Ikigai</h4>
-					<span class="single-book__price">Read</span>
-				</div>
-				<div class="single-book">
-					<a href="#" class="single-book__img">
-						<img src="./images/books-4.jpg" alt="single book and cd">
-						<div class="single-book_download">
-							<img src="./images/download.svg" alt="book image">
-						</div>
-					</a>
-					<h4 class="single-book__title">Alchemist</h4>
-					<span class="single-book__price">Fan</span>
-				</div>
-			</div>
-			<div class="books-brand-button">
-				<a href="#" class="brand-button">View more</a>
-			</div>
-		</div>
-	</section>
-	<!-- Books and CD end -->
-
-	<!-- Counter -->
-	<div class="fh5co-counter counters">
-		<div class="counter-inner site-container">
-			<div class="single-count">
-				<span class="count" data-count="69">0</span>
-				<div class="single-count__text">
-					<img src="./images/counter-1.png" alt="counter icon">
-					<p>Books-read</p>
-				</div>
-			</div>
-			<div class="single-count">
-				<span class="count" data-count="690">0</span>
-				<div class="single-count__text">
-					<img src="./images/counter-2.png" alt="counter icon">
-					<p>Pages torn off</p>
-				</div>
-			</div>
-			<div class="single-count">
-				<span class="count" data-count="2000">0</span>
-				<div class="single-count__text">
-					<img src="./images/counter-3.png" alt="counter icon">
-					<p>Ideas failed</p>
-				</div>
-			</div>
-			<div class="single-count">
-				<span class="count" data-count="125">0</span>
-				<div class="single-count__text">
-					<img src="./images/counter-4.png" alt="counter icon">
-					<p>Awards lost</p>
-				</div>
-			</div>
-		</div>
-	</div>
-	<!-- Counter -->
-
-	<!-- Blog -->
-	<section class="fh5co-blog">
-		<div class="site-container">
-			<h2 class="universal-h2 universal-h2-bckg">My Blog</h2>
-			<div class="blog-slider blog-inner">
-				<div class="single-blog">
-					<div class="single-blog__img">
-						<img src="./images/blog1.jpg" alt="blog image">
-					</div>
-					<div class="single-blog__text">
-						<h4>The Journey Under the Waves</h4>
-						<span>June 2012</span>
-						<p>Come , i will tell you the story.</p>
-					</div>
-				</div>
-				<div class="single-blog">
-					<div class="single-blog__img">
-						<img src="./images/blog2.jpg" alt="blog image">
-					</div>
-					<div class="single-blog__text">
-						<h4>The Journey Under the puddle</h4>
-						<span>November 2016</span>
-						<p>while we are at it , ill tell you thi story too.</p>
-					</div>
-				</div>
-				<div class="single-blog">
-					<div class="single-blog__img">
-						<img src="./images/blog2.jpg" alt="blog image">
-					</div>
-					<div class="single-blog__text">
-						<h4>The Journey Under the ceiling</h4>
-						<span>november 2018</span>
-						<p>why only leave this one out, hear me out man.</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- Blog end -->
-
-	<!-- Quotes -->
-	<section class="fh5co-quotes">
-		<div class="site-container">
-			<div class="about-me-slider">
-				<div>
-					<h2 class="universal-h2 universal-h2-bckg">What People Are Saying</h2>
-					<p>“Good boy but sometimes a retard”</p>
-					<img src="./images/quotes.svg" alt="quotes svg">
-					<h4>My Sister</h4>
-					<p>I am not serious at all</p>
-				</div>
-				<div>
-					<h2 class="universal-h2 universal-h2-bckg">What People Are Saying</h2>
-					<p>“He is too good”</p>
-					<img src="./images/quotes.svg" alt="quotes svg">
-					<h4>My Client</h4>
-					<p>guys, i am not joking this time, this is not at all serious,please dont kill me</p>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- Quotes end -->
-
-	<!-- Social -->
-	<section class="fh5co-social">
-		<div class="site-container">
-			<div class="social">
-				<h5>Follow me!! (are you sure?)</h5>
-				<div class="social-icons">
-					<a href="#" target="_blank"><img src="./images/social-twitter.png" alt="social icon"></a>
-					<a href="#" target="_blank"><img src="./images/social-pinterest.png" alt="social icon"></a>
-					<a href="#" target="_blank"><img src="./images/social-youtube.png" alt="social icon"></a>
-					<a href="#" target="_blank"><img src="./images/social-twitter.png" alt="social icon"></a>
-				</div>
-				<h5>Share it! (as if you will)</h5>
-			</div>
-		</div>
-	</section>
-	<!-- Social -->
-
-	<!-- Footer -->
-	<footer class="site-footer">
-		<div class="site-container">
-			<div class="footer-inner">
-				<div class="footer-info">
-					<div class="footer-info__left">
-						<img src="./images/footer-img.jpg" alt="about me image">
-						<p>Read more about me(u really wanna ?)</p>
-					</div>
-					<div class="footer-info__right">
-						<h5>Get In Touch(not physically)</h5>
-						<p class="footer-phone">Phone: +91-8960302891</p>
-						<p>Email : belalquamar@gmail.com</p>
-						<div class="social-icons">
-							<a href="#" target="_blank"><img src="./images/social-twitter.png" alt="social icon"></a>
-							<a href="#" target="_blank"><img src="./images/social-pinterest.png" alt="social icon"></a>
-							<a href="#" target="_blank"><img src="./images/social-youtube.png" alt="social icon"></a>
-							<a href="#" target="_blank"><img src="./images/social-twitter.png" alt="social icon"></a>
-						</div>
-					</div>
-				</div>
-				<div class="footer-contact-form">
-					<h5>Contact Form(dont even try)</h5>
-					<form class="contact-form">
-						<div class="contact-form__input">
-							<input type="text" name="name" placeholder="Your Name">
-							<input type="number" name="number" placeholder="Your Phone Number">
-						</div>
-						<textarea>Think through and think again</textarea>
-						<input type="submit" name="submit" value="Submit" class="submit-button">
-					</form>
-				</div>
-			</div>
-		</div>
-		<div class="footer-bottom">
-			<div class="site-container footer-bottom-inner">
-				<p>© 2020 Author | Designed by some guy on the internet | No rights Reserved.</p>
-				<div class="footer-bottom__img">
-					<img src="./images/footer-mastercard.png" alt="footer image">
-					<img src="./images/footer-paypal.png" alt="footer image">
-					<img src="./images/footer-visa.png" alt="footer image">
-					<img src="./images/footer-fedex.png" alt="footer image">
-					<img src="./images/footer-dhl.png" alt="footer image">
-				</div>
-			</div>
-		</div>
-	</footer>
-	<!-- Footer end -->
-
-	<!-- Scripts -->
-	<script src="js/jquery.min.js"></script>
-	<script src="js/slick.min.js"></script>
-	<script src="js/main.js"></script>
-
+</div>
+            <form class="terminal-form" id="terminal-form" autocomplete="off"><label class="prompt" for="terminal-input">guest@bq:~$</label><input class="terminal-input" id="terminal-input" name="command" aria-label="Terminal command" spellcheck="false"></form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="education" id="education">
+      <div class="shell">
+        <p class="eyebrow">Education & credentials</p>
+        <h2 class="section-title">Engineering foundations, carried into practice.</h2>
+        <div class="education-grid">
+          <article class="credential"><small>MASTER'S · 2024</small><h3>MASc, Electrical & Computer Engineering</h3><p>University of Windsor · CGPA 3.9/4.0</p></article>
+          <article class="credential"><small>BACHELOR'S · 2016</small><h3>BTech, Computer Science & Engineering</h3><p>Integral University · CGPA 3.4/4.0</p></article>
+          <article class="credential"><small>PROFESSIONAL</small><h3>Engineer in Training</h3><p>P.Eng. pathway · Professional Engineers Ontario</p></article>
+          <article class="credential"><small>TECHNICAL STUDY</small><h3>FPGA, PCIe & Arm embedded systems</h3><p>Focused coursework in RTL development, PCIe implementation, and Cortex-M systems.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="shell">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title">Let’s talk about systems that need to work all the way through.</h2>
+        <p class="section-lede">Embedded software, FPGA systems, connected products, or a problem that crosses those boundaries.</p>
+        <div class="hero-actions contact-actions"><a class="button primary" href="mailto:belalquamar@gmail.com">Email me</a><a class="button" href="https://www.linkedin.com/in/belalquamar" target="_blank" rel="noreferrer">LinkedIn</a><a class="button" href="https://github.com/BelalQuamar" target="_blank" rel="noreferrer">GitHub</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-grid"><span>© <span id="year"></span> Belal Quamar. Built as a lightweight static site.</span><div class="footer-links"><a href="resume/Belal%20Quamar%20CV.pdf" download>CV</a><a href="key/belal-key.pub" download>Public key</a><a href="#top">Top</a></div></div>
+  </footer>
+  <script>
+    const header = document.getElementById('site-header');
+    const year = document.getElementById('year');
+    const output = document.getElementById('terminal-output');
+    const input = document.getElementById('terminal-input');
+    const form = document.getElementById('terminal-form');
+    const terminalBody = document.getElementById('terminal-body');
+    year.textContent = new Date().getFullYear();
+    const updateHeader = () => header.classList.toggle('scrolled', window.scrollY > 24);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    const commands = {
+      help: `Available commands:\n  about       short professional profile\n  skills      tools and technical areas\n  experience  selected career history\n  projects    selected systems and links\n  education   degrees and credentials\n  contact     email and professional profiles\n  cv          download the latest CV\n  key         download the public key\n  whoami      current session\n  pwd          current location\n  ls           list profile topics\n  date         local browser date\n  clear        clear this terminal`,
+      about: `Embedded Software & FPGA Engineer based in Toronto.\n10 years across firmware, FPGA acceleration, Linux systems,\nhardware validation, connected devices, and production software.`,
+      skills: `Languages:     C, C++, Python, Tcl, Shell, MATLAB, JavaScript\nEmbedded:      STM32, ESP32, RTOS, DMA, SPI, UART, I2C, CAN\nFPGA / ASIC:   VHDL, Verilog, RTL, PCIe Hard IP, ModelSim, Questa\nSystems:       Linux, PCIe, test automation, REST APIs, CI/CD`,
+      experience: `2026–now  Full Stack Developer · Markitech\n2026–now  Technical Advisor II · Concentrix\n2022–25   Graduate Teaching Assistant · University of Windsor\n2024–25   Research Assistant · CHARGE Lab\n2016–22   Software Engineer · D.K Infosolutions`,
+      education: `MASc · Electrical & Computer Engineering · University of Windsor\nBTech · Computer Science & Engineering · Integral University\nEngineer in Training · Professional Engineers Ontario pathway`,
+      whoami: `guest — visitor to Belal Quamar's portfolio`,
+      pwd: `/home/belal/portfolio`,
+      ls: `about/  skills/  experience/  projects/  education/  contact/  cv.pdf  belal-key.pub`,
+      date: () => new Date().toString()
+    };
+    function addText(text, className = '') { const span = document.createElement('span'); if (className) span.className = className; span.textContent = text; output.appendChild(span); }
+    function addLink(label, href, download = false) { const link = document.createElement('a'); link.textContent = label; link.href = href; if (download) link.setAttribute('download', ''); if (href.startsWith('http')) { link.target = '_blank'; link.rel = 'noreferrer'; } output.appendChild(link); }
+    function runCommand(raw) {
+      const command = raw.trim().toLowerCase();
+      if (!command) return;
+      addText(`guest@bq:~$ ${raw}\n`, 'accent');
+      if (command === 'clear') output.textContent = '';
+      else if (command === 'projects') { addText('01  FPGA-accelerated web server — PCIe / Cyclone 10GX\n02  FNK_HA — '); addLink('github.com/BelalQuamar/fnk-ha', 'https://github.com/BelalQuamar/fnk-ha'); addText('\n03  Tuya touch controller — '); addLink('github.com/BelalQuamar/fnk-tuya', 'https://github.com/BelalQuamar/fnk-tuya'); addText('\n'); }
+      else if (command === 'contact') { addText('Email:    '); addLink('belalquamar@gmail.com', 'mailto:belalquamar@gmail.com'); addText('\nLinkedIn: '); addLink('linkedin.com/in/belalquamar', 'https://www.linkedin.com/in/belalquamar'); addText('\nGitHub:   '); addLink('github.com/BelalQuamar', 'https://github.com/BelalQuamar'); addText('\n'); }
+      else if (command === 'cv') { addText('Latest CV: '); addLink('download PDF', 'resume/Belal%20Quamar%20CV.pdf', true); addText('\n'); }
+      else if (command === 'key') { addText('Public key: '); addLink('download belal-key.pub', 'key/belal-key.pub', true); addText('\n'); }
+      else if (Object.hasOwn(commands, command)) { const value = typeof commands[command] === 'function' ? commands[command]() : commands[command]; addText(`${value}\n`); }
+      else addText(`Command not found: ${command}. Type “help” for available commands.\n`, 'dim');
+      addText('\n');
+      terminalBody.scrollTop = terminalBody.scrollHeight;
+    }
+    form.addEventListener('submit', event => { event.preventDefault(); runCommand(input.value); input.value = ''; });
+    document.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => { runCommand(button.dataset.command); input.focus(); }));
+    document.querySelector('.terminal').addEventListener('click', () => input.focus());
+  </script>
 </body>
 </html>
